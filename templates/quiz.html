@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Online Quiz</h1>
+
+    <form method="POST">
+
+        {% for q in questions %}
+
+        <div class="question">
+
+            <h3>{{ loop.index }}. {{ q.question }}</h3>
+
+            {% set outer_loop = loop.index0 %}
+
+            {% for option in q.options %}
+
+            <div class="option">
+
+                <input type="radio"
+                       name="{{ outer_loop }}"
+                       value="{{ option }}"
+                       required>
+
+                {{ option }}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endfor %}
+
+        <button type="submit">Submit Quiz</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
